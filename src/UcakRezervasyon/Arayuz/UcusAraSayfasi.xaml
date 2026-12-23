@@ -1,0 +1,99 @@
+<y:Sayfa x:Class="UcakRezervasyon.Arayuz.UcusAraSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:y="clr-namespace:UcakRezervasyon.Arayuz">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+        <Grid Background="{StaticResource Gokyuzu}" ClipToBounds="True">
+            <Path Data="{StaticResource UcakSekli}" Fill="#1FFFFFFF" Width="250" Height="250" Stretch="Uniform" HorizontalAlignment="Right" Margin="0,-50,30,-30" RenderTransformOrigin="0.5,0.5"><Path.RenderTransform><RotateTransform Angle="60"/></Path.RenderTransform></Path>
+            <StackPanel Margin="32,28,32,28">
+                <TextBlock Text="Uçuş ara" Style="{StaticResource SayfaBasligi}" Foreground="White"/>
+                <TextBlock Text="Fiyatlar tarihe göre değişir: erken alan daha ucuza uçar." Style="{StaticResource Aciklama}" Foreground="#D6E0F7" Margin="0,2,0,16"/>
+                <Border Background="White" CornerRadius="14" Padding="18,8,18,18">
+                    <StackPanel>
+                    <DockPanel x:Name="YonSecimi" Margin="0,8,0,0" LastChildFill="False">
+                        <ComboBox x:Name="Sinif" DockPanel.Dock="Right" Width="130" AutomationProperties.Name="Sınıf"/>
+                        <TextBlock Text="Sınıf" Style="{StaticResource Etiket}" DockPanel.Dock="Right" Margin="18,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="YolcuSayisi" DockPanel.Dock="Right" Width="76" AutomationProperties.Name="Yolcu sayısı"/>
+                        <TextBlock Text="Yolcu" Style="{StaticResource Etiket}" DockPanel.Dock="Right" Margin="18,0,8,0" VerticalAlignment="Center"/>
+                        <RadioButton x:Name="TekYon" Content="Tek yön" IsChecked="True" Margin="0,0,18,0" Checked="Yon_Checked"/>
+                        <RadioButton x:Name="GidisDonus" Content="Gidiş-dönüş" Checked="Yon_Checked"/>
+                    </DockPanel>
+                    <Grid x:Name="Form">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.5*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="1.5*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel><TextBlock Text="Nereden" Style="{StaticResource Etiket}"/><ComboBox x:Name="Kalkis" AutomationProperties.Name="Nereden"/></StackPanel>
+                        <Button Grid.Column="1" Style="{StaticResource BaglantiDugme}" VerticalAlignment="Bottom" Margin="4,0" Height="38" Click="Degistir_Click" ToolTip="Yönü değiştir" AutomationProperties.Name="Yönü değiştir"><TextBlock Text="&#xE8AB;" Style="{StaticResource Ikon}" Foreground="{StaticResource Mavi}"/></Button>
+                        <StackPanel Grid.Column="2"><TextBlock Text="Nereye" Style="{StaticResource Etiket}"/><ComboBox x:Name="Varis" AutomationProperties.Name="Nereye"/></StackPanel>
+                        <StackPanel Grid.Column="3" Orientation="Horizontal">
+                            <StackPanel Margin="10,0,0,0" Width="138"><TextBlock Text="Gidiş" Style="{StaticResource Etiket}"/><DatePicker x:Name="Tarih" SelectedDateChanged="Tarih_Changed" AutomationProperties.Name="Gidiş tarihi"/></StackPanel>
+                            <StackPanel x:Name="DonusAlani" Margin="10,0,0,0" Width="138" Visibility="Collapsed"><TextBlock Text="Dönüş" Style="{StaticResource Etiket}"/><DatePicker x:Name="Donus" AutomationProperties.Name="Dönüş tarihi"/></StackPanel>
+                        </StackPanel>
+                        <Button Grid.Column="4" Content="Uçuş ara" Style="{StaticResource AnaDugme}" VerticalAlignment="Bottom" Height="38" Padding="22,0" Margin="12,0,0,0" IsDefault="True" Click="Ara_Click"/>
+                    </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+        <DockPanel Grid.Row="1" Margin="32,14,32,0">
+            <Border x:Name="GidisSecildi" DockPanel.Dock="Top" Background="{StaticResource YesilAcik}" CornerRadius="12" Padding="16,8" Margin="0,0,0,12" Visibility="Collapsed">
+                <DockPanel><Button DockPanel.Dock="Right" Content="Gidişi değiştir" Style="{StaticResource IkinciDugme}" Click="GidisiDegistir_Click"/><TextBlock x:Name="GidisMetni" Foreground="{StaticResource Yesil}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel>
+            </Border>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+                <Button x:Name="OncekiGunler" DockPanel.Dock="Left" Style="{StaticResource IkinciDugme}" Padding="8,0" Margin="0,0,6,0" Click="Onceki_Click" ToolTip="Önceki günler" AutomationProperties.Name="Önceki günler"><TextBlock Text="&#xE76B;" Style="{StaticResource Ikon}" FontSize="13"/></Button>
+                <Button x:Name="SonrakiGunler" DockPanel.Dock="Right" Style="{StaticResource IkinciDugme}" Padding="8,0" Margin="6,0,0,0" Click="Sonraki_Click" ToolTip="Sonraki günler" AutomationProperties.Name="Sonraki günler"><TextBlock Text="&#xE76C;" Style="{StaticResource Ikon}" FontSize="13"/></Button>
+                <ItemsControl x:Name="Gunler" Focusable="False">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate><DataTemplate>
+                        <Button Style="{StaticResource IkinciDugme}" Background="{Binding Zemin}" Margin="3,0" Padding="4,8" IsEnabled="{Binding Var}" Click="Gun_Click" AutomationProperties.Name="{Binding Ad}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Ad}" FontSize="12" FontWeight="Normal" Foreground="{Binding AdRengi}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding FiyatMetni}" FontSize="15" FontWeight="Bold" Foreground="{Binding FiyatRengi}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <ComboBox x:Name="Siralama" DockPanel.Dock="Right" Width="200" SelectionChanged="Siralama_Changed" AutomationProperties.Name="Sıralama"/>
+                <TextBlock x:Name="SonucMetni" Style="{StaticResource AltBaslik}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <StackPanel x:Name="BosDurum" DockPanel.Dock="Top" Margin="0,50" Visibility="Collapsed">
+                <TextBlock Text="&#xE709;" Style="{StaticResource Ikon}" FontSize="42" Foreground="#A9BADD" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="BosMetin" Style="{StaticResource Aciklama}" FontSize="15" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,14,0,0"/>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="Sonuclar" Margin="0,0,0,24">
+                    <ItemsControl.ItemTemplate><DataTemplate>
+                        <Border Style="{StaticResource Kart}" Margin="0,0,0,12" Padding="22,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="140"/><ColumnDefinition Width="100"/><ColumnDefinition/><ColumnDefinition Width="100"/><ColumnDefinition Width="150"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Ucus.UcusNo}" FontWeight="Bold" FontSize="15" Foreground="{StaticResource Mavi}"/>
+                                    <TextBlock Text="{Binding Ucus.UcakModel}" Style="{StaticResource Aciklama}" FontSize="12"/>
+                                    <TextBlock Text="{Binding PuanMetni}" Foreground="{StaticResource Turuncu}" FontSize="12" FontWeight="SemiBold" ToolTip="Yolcu değerlendirmelerinin ortalaması"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding Ucus.KalkisZamani, StringFormat=HH:mm}" FontSize="23" FontWeight="Bold" Foreground="{StaticResource Lacivert}"/>
+                                    <TextBlock Text="{Binding Ucus.KalkisKod}" Style="{StaticResource Aciklama}" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                                <Grid Grid.Column="2" Margin="18,0" VerticalAlignment="Center">
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="16"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                    <TextBlock Text="{Binding Ucus.SureMetni}" Style="{StaticResource Aciklama}" FontSize="12" HorizontalAlignment="Center"/>
+                                    <Rectangle Grid.Row="1" Height="2" Fill="{StaticResource Kenar}"/>
+                                    <Border Grid.Row="1" Background="White" Width="30" HorizontalAlignment="Center"><Path Data="{StaticResource UcakSekli}" Fill="{StaticResource Mavi}" Width="16" Height="16" Stretch="Uniform" RenderTransformOrigin="0.5,0.5"><Path.RenderTransform><RotateTransform Angle="90"/></Path.RenderTransform></Path></Border>
+                                    <TextBlock Grid.Row="2" Text="Direkt" Style="{StaticResource Aciklama}" FontSize="12" HorizontalAlignment="Center"/>
+                                </Grid>
+                                <StackPanel Grid.Column="3">
+                                    <TextBlock Text="{Binding Ucus.VarisZamani, StringFormat=HH:mm}" FontSize="23" FontWeight="Bold" Foreground="{StaticResource Lacivert}"/>
+                                    <TextBlock Text="{Binding Ucus.VarisKod}" Style="{StaticResource Aciklama}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0">
+                                    <TextBlock Text="{Binding FiyatMetni}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource Lacivert}" HorizontalAlignment="Right"/>
+                                    <TextBlock Text="{Binding KoltukMetni}" FontSize="12" Foreground="{Binding KoltukRengi}" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                                <Button Grid.Column="5" Content="Seç" Style="{StaticResource AnaDugme}" VerticalAlignment="Center" Click="Sec_Click"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </DockPanel>
+    </Grid>
+</y:Sayfa>

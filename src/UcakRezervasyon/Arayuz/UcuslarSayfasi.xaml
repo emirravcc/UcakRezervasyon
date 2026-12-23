@@ -1,0 +1,38 @@
+<y:Sayfa x:Class="UcakRezervasyon.Arayuz.UcuslarSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:y="clr-namespace:UcakRezervasyon.Arayuz">
+    <Grid Margin="32,24">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition Width="285"/></Grid.ColumnDefinitions>
+        <TextBlock Text="Uçuşlar" Style="{StaticResource SayfaBasligi}" Margin="0,0,0,18"/>
+        <Border Grid.Row="1" Style="{StaticResource Kart}"><DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12" LastChildFill="False">
+                <DatePicker x:Name="Bas" Width="140" AutomationProperties.Name="Başlangıç"/><TextBlock Text="–" VerticalAlignment="Center" Margin="6,0"/><DatePicker x:Name="Son" Width="140" AutomationProperties.Name="Bitiş"/>
+                <TextBox x:Name="Arama" Width="150" Margin="10,0,0,0" ToolTip="Uçuş no, şehir veya havalimanı kodu" AutomationProperties.Name="Arama"/>
+                <Button Content="Listele" Style="{StaticResource AnaDugme}" Margin="8,0" Padding="16,8" Click="Listele_Click"/>
+            </DockPanel>
+            <DataGrid x:Name="Liste" SelectionChanged="Liste_Changed"><DataGrid.Columns>
+                <DataGridTextColumn Header="Uçuş" Binding="{Binding UcusNo}" Width="70"/><DataGridTextColumn Header="Güzergâh" Binding="{Binding Rota}" Width="*" MinWidth="105"/>
+                <DataGridTextColumn Header="Kalkış" Binding="{Binding KalkisZamani, StringFormat='dd.MM.yyyy HH:mm'}" Width="145"/><DataGridTextColumn Header="Uçak" Binding="{Binding KuyrukNo}" Width="85"/>
+                <DataGridTextColumn Header="Dolu" Binding="{Binding DolulukMetni}" Width="75"/><DataGridTextColumn Header="Ekonomi" Binding="{Binding GuncelEkonomi, StringFormat=N0}" Width="80"/>
+                <DataGridTextColumn Header="Business" Binding="{Binding GuncelBusiness, StringFormat=N0}" Width="82"/><DataGridTextColumn Header="Durum" Binding="{Binding DurumMetni}" Width="85"/>
+            </DataGrid.Columns></DataGrid>
+        </DockPanel></Border>
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Kart}"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,0">
+            <TextBlock x:Name="FormBaslik" Style="{StaticResource AltBaslik}"/>
+            <TextBlock Text="Uçuş no" Style="{StaticResource Etiket}"/><TextBox x:Name="UcusNo" MaxLength="10" CharacterCasing="Upper" AutomationProperties.Name="Uçuş no"/>
+            <TextBlock Text="Uçak" Style="{StaticResource Etiket}"/><ComboBox x:Name="Ucak" AutomationProperties.Name="Uçak"/>
+            <TextBlock Text="Nereden" Style="{StaticResource Etiket}"/><ComboBox x:Name="Kalkis" AutomationProperties.Name="Nereden"/>
+            <TextBlock Text="Nereye" Style="{StaticResource Etiket}"/><ComboBox x:Name="Varis" AutomationProperties.Name="Nereye"/>
+            <TextBlock Text="Kalkış tarihi" Style="{StaticResource Etiket}"/><DatePicker x:Name="Tarih" AutomationProperties.Name="Kalkış tarihi"/>
+            <UniformGrid Columns="2">
+                <StackPanel Margin="0,0,5,0"><TextBlock Text="Kalkış saati" Style="{StaticResource Etiket}"/><TextBox x:Name="Saat" MaxLength="5" AutomationProperties.Name="Kalkış saati"/></StackPanel>
+                <StackPanel Margin="5,0,0,0"><TextBlock Text="Süre (dakika)" Style="{StaticResource Etiket}"/><TextBox x:Name="Sure" MaxLength="4" AutomationProperties.Name="Süre"/></StackPanel>
+                <StackPanel Margin="0,0,5,0"><TextBlock Text="Ekonomi (TL)" Style="{StaticResource Etiket}"/><TextBox x:Name="Ekonomi" AutomationProperties.Name="Ekonomi fiyatı"/></StackPanel>
+                <StackPanel Margin="5,0,0,0"><TextBlock Text="Business (TL)" Style="{StaticResource Etiket}"/><TextBox x:Name="Business" AutomationProperties.Name="Business fiyatı"/></StackPanel>
+            </UniformGrid>
+            <Button x:Name="KaydetDugmesi" Style="{StaticResource AnaDugme}" Margin="0,18,0,0" Click="Kaydet_Click"/>
+            <Button Content="Yeni uçuş formu" Style="{StaticResource IkinciDugme}" Margin="0,8,0,0" Click="Yeni_Click"/>
+            <Button Content="Yolcu listesi (PDF)" Style="{StaticResource IkinciDugme}" Margin="0,8,0,0" Click="Pdf_Click"/>
+            <Button x:Name="IptalDugmesi" Content="Uçuşu iptal et" Style="{StaticResource TehlikeDugme}" Margin="0,8,0,0" Click="Iptal_Click"/>
+        </StackPanel></ScrollViewer></Border>
+    </Grid>
+</y:Sayfa>

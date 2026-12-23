@@ -1,0 +1,48 @@
+<y:Sayfa x:Class="UcakRezervasyon.Arayuz.BiletSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:y="clr-namespace:UcakRezervasyon.Arayuz">
+    <DockPanel Margin="32,24,32,0">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="GeriDugmesi" Content="Rezervasyonlara dön" Style="{StaticResource IkinciDugme}" Click="Geri_Click"/>
+                <Button x:Name="DigerYon" Style="{StaticResource IkinciDugme}" Margin="8,0,0,0" Visibility="Collapsed" Click="DigerYon_Click"/>
+                <Button x:Name="UlasimDugmesi" Content="Şehre ulaşım" Style="{StaticResource IkinciDugme}" Margin="8,0,0,0" Click="Ulasim_Click"/>
+                <Button Content="PDF olarak kaydet" Style="{StaticResource AnaDugme}" Margin="8,0,0,0" Click="Pdf_Click"/>
+            </StackPanel>
+            <StackPanel><TextBlock x:Name="Baslik" Style="{StaticResource SayfaBasligi}"/><TextBlock x:Name="AltMetin" Style="{StaticResource Aciklama}"/><TextBlock x:Name="YonMetni" Foreground="{StaticResource Mavi}" FontWeight="SemiBold"/></StackPanel>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="Biletler" MaxWidth="900" Margin="0,0,0,24">
+                <ItemsControl.ItemTemplate><DataTemplate>
+                    <Border Background="White" CornerRadius="18" BorderBrush="{StaticResource Kenar}" BorderThickness="1" Margin="0,0,0,18">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="220"/></Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <Border Background="{StaticResource Gokyuzu}" CornerRadius="17,0,0,0" Padding="26,14">
+                                    <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Rez.UcusNo}" Foreground="White" FontWeight="Bold" FontSize="16"/><TextBlock Text="GÖKYÜZÜ  ·  BİNİŞ KARTI" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel>
+                                </Border>
+                                <Grid Margin="26,18,26,6">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                    <StackPanel><TextBlock Text="{Binding Rez.KalkisKod}" FontSize="38" FontWeight="Bold" Foreground="{StaticResource Lacivert}"/><TextBlock Text="{Binding Rez.KalkisSehir}" Style="{StaticResource Aciklama}"/></StackPanel>
+                                    <Path Grid.Column="1" Data="{StaticResource UcakSekli}" Fill="{StaticResource Mavi}" Width="34" Height="34" Stretch="Uniform" RenderTransformOrigin="0.5,0.5"><Path.RenderTransform><RotateTransform Angle="90"/></Path.RenderTransform></Path>
+                                    <StackPanel Grid.Column="2"><TextBlock Text="{Binding Rez.VarisKod}" FontSize="38" FontWeight="Bold" Foreground="{StaticResource Lacivert}" HorizontalAlignment="Right"/><TextBlock Text="{Binding Rez.VarisSehir}" Style="{StaticResource Aciklama}" HorizontalAlignment="Right"/></StackPanel>
+                                </Grid>
+                                <UniformGrid Columns="4" Margin="26,4,26,20">
+                                    <StackPanel><TextBlock Text="Yolcu" Style="{StaticResource Etiket}"/><TextBlock Text="{Binding Bilet.AdSoyad}" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel>
+                                    <StackPanel><TextBlock Text="Tarih" Style="{StaticResource Etiket}"/><TextBlock Text="{Binding Rez.KalkisZamani, StringFormat='d MMMM yyyy'}" FontWeight="SemiBold"/></StackPanel>
+                                    <StackPanel><TextBlock Text="Kalkış – Varış" Style="{StaticResource Etiket}"/><TextBlock Text="{Binding Saat}" FontWeight="SemiBold"/></StackPanel>
+                                    <StackPanel><TextBlock Text="Sınıf" Style="{StaticResource Etiket}"/><TextBlock Text="{Binding Bilet.Sinif}" FontWeight="SemiBold"/></StackPanel>
+                                </UniformGrid>
+                                <TextBlock Margin="26,-8,26,18" TextWrapping="Wrap" Foreground="{StaticResource Lacivert}"><TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><DataTrigger Binding="{Binding Bilet.Ekler}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></TextBlock.Style><Run Text="Ek hizmetler:" Foreground="{StaticResource Soluk}"/><Run Text=" "/><Run Text="{Binding Bilet.Ekler, Mode=OneWay}" FontWeight="SemiBold"/></TextBlock>
+                            </StackPanel>
+                            <Line Grid.Column="1" X1="0" X2="0" Y1="0" Y2="1" Stretch="Fill" Stroke="#B9C7E4" StrokeThickness="2" StrokeDashArray="3 3" HorizontalAlignment="Left"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,10">
+                                <TextBlock Text="{Binding Rez.Pnr}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Lacivert}" HorizontalAlignment="Center"/>
+                                <Image Source="{Binding KareKod}" Width="124" Height="124" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                <TextBlock HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Foreground="{StaticResource Mavi}"><Run Text="Koltuk "/><Run Text="{Binding Bilet.KoltukNo, Mode=OneWay}"/></TextBlock>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</y:Sayfa>

@@ -1,0 +1,24 @@
+<Window x:Class="UcakRezervasyon.Arayuz.SifremiUnuttumPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Şifremi unuttum" Width="460" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="White">
+    <StackPanel Background="White">
+        <StackPanel Margin="32,26,32,28">
+            <TextBlock Text="Şifreni yenile" Style="{StaticResource SayfaBasligi}" FontSize="22"/>
+            <TextBlock Text="Hesabının sana ait olduğunu doğrulamak için kayıtlı bilgilerini gir." Style="{StaticResource Aciklama}" TextWrapping="Wrap" Margin="0,4,0,4"/>
+            <TextBlock Text="E-posta" Style="{StaticResource Etiket}"/><TextBox x:Name="Eposta" MaxLength="150" AutomationProperties.Name="E-posta"/>
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="T.C. kimlik numarası" Style="{StaticResource Etiket}"/><TextBox x:Name="Tc" MaxLength="11" AutomationProperties.Name="T.C. kimlik numarası"/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Telefon" Style="{StaticResource Etiket}"/><TextBox x:Name="Telefon" MaxLength="20" AutomationProperties.Name="Telefon"/></StackPanel>
+            </Grid>
+            <TextBlock Text="Yeni şifre" Style="{StaticResource Etiket}"/><PasswordBox x:Name="Yeni" MaxLength="100" AutomationProperties.Name="Yeni şifre"/>
+            <TextBlock Text="En az 8 karakter, harf ve rakam." Style="{StaticResource Aciklama}" FontSize="12" Margin="0,4,0,0"/>
+            <TextBlock Text="Yeni şifre (tekrar)" Style="{StaticResource Etiket}"/><PasswordBox x:Name="Tekrar" MaxLength="100" AutomationProperties.Name="Yeni şifre (tekrar)"/>
+            <Border x:Name="HataKutusu" Background="{StaticResource KirmiziAcik}" CornerRadius="8" Padding="12,9" Margin="0,14,0,0" Visibility="Collapsed">
+                <TextBlock x:Name="HataMetni" Foreground="{StaticResource Kirmizi}" TextWrapping="Wrap"/>
+            </Border>
+            <Button x:Name="YenileDugmesi" Content="Şifremi yenile" Style="{StaticResource AnaDugme}" Margin="0,18,0,0" IsDefault="True" Click="Yenile_Click"/>
+            <Button Content="Vazgeç" Style="{StaticResource BaglantiDugme}" Margin="0,8,0,0" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

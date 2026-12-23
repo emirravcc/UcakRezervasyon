@@ -1,0 +1,14 @@
+<Window x:Class="UcakRezervasyon.Arayuz.DegerlendirmePenceresi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Uçuşu değerlendir" Width="460" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="White" FontFamily="Segoe UI" FontSize="14">
+    <StackPanel Margin="28,22,28,26">
+        <TextBlock Text="Uçuşun nasıldı?" Style="{StaticResource SayfaBasligi}" FontSize="22"/>
+        <TextBlock x:Name="UcusMetni" Style="{StaticResource Aciklama}" Margin="0,2,0,12"/>
+        <StackPanel x:Name="Yildizlar" Orientation="Horizontal" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="PuanAdi" Style="{StaticResource Aciklama}" HorizontalAlignment="Center" Text="Yıldız seç"/>
+        <TextBlock Text="Yorum (isteğe bağlı)" Style="{StaticResource Etiket}"/>
+        <TextBox x:Name="Yorum" MaxLength="500" Height="92" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Yorum"/>
+        <TextBlock x:Name="HataMetni" Foreground="{StaticResource Kirmizi}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+        <Button x:Name="KaydetDugmesi" Content="Değerlendirmeyi kaydet" Style="{StaticResource AnaDugme}" Margin="0,16,0,0" Click="Kaydet_Click"/>
+        <Button Content="Vazgeç" Style="{StaticResource BaglantiDugme}" HorizontalAlignment="Center" Margin="0,6,0,0" IsCancel="True" Click="Vazgec_Click"/>
+    </StackPanel>
+</Window>

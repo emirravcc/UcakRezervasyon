@@ -1,0 +1,66 @@
+<Window x:Class="UcakRezervasyon.Arayuz.GirisPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:y="clr-namespace:UcakRezervasyon.Arayuz"
+        Title="Gökyüzü – Uçak Rezervasyon Otomasyonu" Width="1080" Height="780" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Icon="/UcakRezervasyon;component/Kaynaklar/uygulama.ico" Background="White">
+    <Grid x:Name="Kok" Background="White">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Grid ClipToBounds="True">
+            <y:GirisGorseli/>
+            <StackPanel Margin="48,44">
+                <TextBlock Text="GÖKYÜZÜ" Foreground="White" FontSize="22" FontWeight="Bold"/>
+                <TextBlock Text="Havayolları" Foreground="#D6E0F7" FontSize="14"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Bottom" Margin="48,0,48,34">
+                <TextBlock Text="Nereye uçmak istersin?" Foreground="White" FontSize="32" FontWeight="Bold" TextWrapping="Wrap"/>
+                <TextBlock Text="Uçuşunu ara, koltuğunu seç, biletini hemen al." Foreground="#E3EAFB" FontSize="16" Margin="0,6,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Column="1" Margin="56,0">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="Baslik" Text="Giriş yap" Style="{StaticResource SayfaBasligi}"/>
+                <TextBlock x:Name="AltMetin" Text="Hesabınla devam et." Style="{StaticResource Aciklama}" Margin="0,4,0,10"/>
+                <StackPanel x:Name="KayitAlani" Visibility="Collapsed">
+                    <TextBlock Text="Ad Soyad" Style="{StaticResource Etiket}"/>
+                    <TextBox x:Name="AdSoyad" MaxLength="100" AutomationProperties.Name="Ad Soyad"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.35*"/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <StackPanel><TextBlock Text="T.C. kimlik numarası" Style="{StaticResource Etiket}"/><TextBox x:Name="Tc" MaxLength="11" AutomationProperties.Name="T.C. kimlik numarası"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="Cinsiyet" Style="{StaticResource Etiket}"/><ComboBox x:Name="Cinsiyet" AutomationProperties.Name="Cinsiyet"><ComboBoxItem Content="Kadın"/><ComboBoxItem Content="Erkek"/></ComboBox></StackPanel>
+                    </Grid>
+                    <TextBlock Text="Telefon" Style="{StaticResource Etiket}"/>
+                    <TextBox x:Name="Telefon" MaxLength="20" AutomationProperties.Name="Telefon"/>
+                </StackPanel>
+                <TextBlock Text="E-posta" Style="{StaticResource Etiket}"/>
+                <TextBox x:Name="Eposta" MaxLength="150" AutomationProperties.Name="E-posta"/>
+                <TextBlock Text="Şifre" Style="{StaticResource Etiket}"/>
+                <Grid>
+                    <PasswordBox x:Name="Sifre" MaxLength="100" Padding="10,0,42,0" AutomationProperties.Name="Şifre"/>
+                    <TextBox x:Name="SifreAcik" MaxLength="100" Padding="10,0,42,0" Visibility="Collapsed" AutomationProperties.Name="Şifre (görünür)"/>
+                    <Button x:Name="GozDugmesi" Style="{StaticResource BaglantiDugme}" HorizontalAlignment="Right" Width="38" Margin="0,0,2,0" Click="Goz_Click" ToolTip="Şifreyi göster" AutomationProperties.Name="Şifreyi göster">
+                        <TextBlock x:Name="GozSimge" Text="&#xE7B3;" Style="{StaticResource Ikon}" Foreground="{StaticResource Soluk}"/>
+                    </Button>
+                </Grid>
+                <DockPanel x:Name="GirisSecenekleri" Margin="0,8,0,0">
+                    <Button DockPanel.Dock="Right" Content="Şifremi unuttum" Style="{StaticResource BaglantiDugme}" Padding="4,2" VerticalAlignment="Center" Click="Unuttum_Click"/>
+                    <CheckBox x:Name="OturumAcik" Content="Oturumu açık tut" ToolTip="Bu özellik henüz etkin değil"/>
+                </DockPanel>
+                <CheckBox x:Name="Kvkk" Margin="0,8,0,0" Visibility="Collapsed" AutomationProperties.Name="KVKK aydınlatma metnini okudum">
+                    <TextBlock TextWrapping="Wrap"><Hyperlink Click="Kvkk_Click" Foreground="{StaticResource Mavi}">KVKK Aydınlatma Metni</Hyperlink>'ni okudum.</TextBlock>
+                </CheckBox>
+                <Border x:Name="HataKutusu" Background="{StaticResource KirmiziAcik}" CornerRadius="8" Padding="12,9" Margin="0,14,0,0" Visibility="Collapsed">
+                    <TextBlock x:Name="HataMetni" Foreground="{StaticResource Kirmizi}" TextWrapping="Wrap"/>
+                </Border>
+                <Button x:Name="GirisDugmesi" Content="Giriş yap" Style="{StaticResource AnaDugme}" Margin="0,18,0,0" IsDefault="True" Click="Giris_Click"/>
+                <Button x:Name="GecisDugmesi" Content="Hesabın yok mu? Kayıt ol" Style="{StaticResource BaglantiDugme}" Margin="0,8,0,0" Click="Gecis_Click"/>
+            </StackPanel>
+            <Button Content="Veritabanı ayarları" Style="{StaticResource BaglantiDugme}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14" Click="Ayar_Click"/>
+        </Grid>
+        <Grid x:Name="Yukleniyor" Grid.ColumnSpan="2" Background="#F2FFFFFF" Visibility="Collapsed">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="360">
+                <TextBlock Text="Veritabanı hazırlanıyor" Style="{StaticResource AltBaslik}" HorizontalAlignment="Center"/>
+                <TextBlock Text="İlk açılışta tablolar ve uçuş takvimi oluşturulur; bu işlem kısa sürer." Style="{StaticResource Aciklama}" TextAlignment="Center" Margin="0,6,0,16"/>
+                <ProgressBar IsIndeterminate="True" Height="4"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

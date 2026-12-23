@@ -1,0 +1,24 @@
+<y:Sayfa x:Class="UcakRezervasyon.Arayuz.DegerlendirmelerSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:y="clr-namespace:UcakRezervasyon.Arayuz">
+    <DockPanel Margin="32,24">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16"><TextBlock Text="Değerlendirmeler" Style="{StaticResource SayfaBasligi}"/><TextBlock x:Name="Ozet" Style="{StaticResource Aciklama}"/></StackPanel>
+        <ItemsControl x:Name="Ucaklar" DockPanel.Dock="Top" Margin="-6,0,-6,14" Focusable="False">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate><DataTemplate>
+                <Border Style="{StaticResource Kart}" Margin="6" Padding="18,12" MinWidth="170"><StackPanel>
+                    <TextBlock Text="{Binding Model}" Style="{StaticResource Aciklama}"/>
+                    <TextBlock Margin="0,2,0,0"><Run Text="★" Foreground="{StaticResource Turuncu}" FontSize="19"/><Run Text=" "/><Run Text="{Binding Ortalama, StringFormat=0.0, Mode=OneWay}" FontSize="21" FontWeight="Bold" Foreground="{StaticResource Lacivert}"/><Run Text="  "/><Run Text="{Binding Adet, StringFormat='{}{0} oy', Mode=OneWay}" FontSize="12" Foreground="{StaticResource Soluk}"/></TextBlock>
+                </StackPanel></Border>
+            </DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Border Style="{StaticResource Kart}"><DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10"><ComboBox x:Name="Suzgec" DockPanel.Dock="Right" Width="190" SelectionChanged="Suzgec_Changed" AutomationProperties.Name="Puana göre süz"/><TextBlock Text="Yorumlar" Style="{StaticResource AltBaslik}" VerticalAlignment="Center"/></DockPanel>
+            <DataGrid x:Name="Liste"><DataGrid.Columns>
+                <DataGridTextColumn Header="Puan" Binding="{Binding Yildizlar}" Foreground="{StaticResource Turuncu}" Width="95"/>
+                <DataGridTextColumn Header="Yorum" Binding="{Binding Yorum}" Width="2.2*"><DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="0,6"/></Style></DataGridTextColumn.ElementStyle></DataGridTextColumn>
+                <DataGridTextColumn Header="Uçuş" Binding="{Binding UcusNo}" Width="75"/><DataGridTextColumn Header="Güzergâh" Binding="{Binding Rota}" Width="105"/>
+                <DataGridTextColumn Header="Uçak" Binding="{Binding UcakModel}" Width="135"/><DataGridTextColumn Header="Kuyruk no" Binding="{Binding KuyrukNo}" Width="90"/>
+                <DataGridTextColumn Header="Yolcu" Binding="{Binding KullaniciAd}" Width="*"/><DataGridTextColumn Header="Tarih" Binding="{Binding Tarih, StringFormat='dd.MM.yyyy'}" Width="95"/>
+            </DataGrid.Columns></DataGrid>
+        </DockPanel></Border>
+    </DockPanel>
+</y:Sayfa>

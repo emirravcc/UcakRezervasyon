@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>UcakRezervasyon</RootNamespace>
+    <AssemblyName>UcakRezervasyon</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>Gökyüzü Uçak Rezervasyon Otomasyonu</Product>
+    <ApplicationIcon>Kaynaklar\uygulama.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="QuestPDF" Version="2025.7.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Veritabani\*.sql" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Kaynaklar\harita.txt" LogicalName="harita.txt" />
+    <Resource Include="Kaynaklar\uygulama.ico" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+<y:Sayfa x:Class="UcakRezervasyon.Arayuz.RaporlarSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:y="clr-namespace:UcakRezervasyon.Arayuz">
+    <DockPanel Margin="32,24">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,18"><TextBlock Text="Raporlar" Style="{StaticResource SayfaBasligi}"/><TextBlock Text="Yolcu listesi PDF'i için Uçuşlar ekranını kullan." Style="{StaticResource Aciklama}"/></StackPanel>
+        <Border DockPanel.Dock="Top" Style="{StaticResource Kart}" Margin="0,0,0,16"><DockPanel LastChildFill="False">
+            <DatePicker x:Name="Bas" Width="160" AutomationProperties.Name="Başlangıç"/><TextBlock Text="–" VerticalAlignment="Center" Margin="8,0"/><DatePicker x:Name="Son" Width="160" AutomationProperties.Name="Bitiş"/>
+            <Button Content="Raporu hazırla" Style="{StaticResource AnaDugme}" Margin="12,0" Click="Hazirla_Click"/>
+            <Button DockPanel.Dock="Right" Content="PDF olarak kaydet" Style="{StaticResource IkinciDugme}" Click="Pdf_Click"/>
+            <TextBlock x:Name="Ozet" Style="{StaticResource AltBaslik}" VerticalAlignment="Center" Margin="10,0"/>
+        </DockPanel></Border>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Kart}"><DockPanel><TextBlock DockPanel.Dock="Top" Text="Günlük hareketler" Style="{StaticResource AltBaslik}" Margin="0,0,0,8"/>
+                <DataGrid x:Name="Gunler"><DataGrid.Columns><DataGridTextColumn Header="Tarih" Binding="{Binding Gun, StringFormat='d MMMM yyyy ddd'}" Width="1.5*"/><DataGridTextColumn Header="Rezervasyon" Binding="{Binding RezervasyonSayisi}" Width="*"/><DataGridTextColumn Header="Net gelir" Binding="{Binding Net, StringFormat='{}{0:N2} TL'}" Width="1.3*"/></DataGrid.Columns></DataGrid></DockPanel></Border>
+            <Grid Grid.Column="2"><Grid.RowDefinitions><RowDefinition/><RowDefinition Height="16"/><RowDefinition/></Grid.RowDefinitions>
+            <Border Grid.Row="2" Style="{StaticResource Kart}"><DockPanel><TextBlock DockPanel.Dock="Top" Text="Bagaj ve yemek satışları" Style="{StaticResource AltBaslik}" Margin="0,0,0,8"/>
+                <DataGrid x:Name="Ekler"><DataGrid.Columns><DataGridTextColumn Header="Hizmet" Binding="{Binding Ad}" Width="1.5*"/><DataGridTextColumn Header="Adet" Binding="{Binding Adet}" Width="*"/><DataGridTextColumn Header="Ciro" Binding="{Binding Ciro, StringFormat='{}{0:N2} TL'}" Width="1.3*"/></DataGrid.Columns></DataGrid></DockPanel></Border>
+            <Border Style="{StaticResource Kart}"><DockPanel><TextBlock DockPanel.Dock="Top" Text="En çok bilet satılan hatlar" Style="{StaticResource AltBaslik}" Margin="0,0,0,8"/>
+                <DataGrid x:Name="Hatlar"><DataGrid.Columns><DataGridTextColumn Header="Hat" Binding="{Binding Rota}" Width="1.5*"/><DataGridTextColumn Header="Bilet" Binding="{Binding BiletSayisi}" Width="*"/><DataGridTextColumn Header="Ciro" Binding="{Binding Ciro, StringFormat='{}{0:N2} TL'}" Width="1.3*"/></DataGrid.Columns></DataGrid></DockPanel></Border></Grid>
+        </Grid>
+    </DockPanel>
+</y:Sayfa>

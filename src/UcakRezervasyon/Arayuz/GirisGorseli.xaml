@@ -1,0 +1,56 @@
+<UserControl x:Class="UcakRezervasyon.Arayuz.GirisGorseli" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:y="clr-namespace:UcakRezervasyon.Arayuz" IsHitTestVisible="False" Focusable="False">
+    <Viewbox Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+        <Canvas Width="600" Height="780" ClipToBounds="True">
+            <Canvas.Resources>
+                <Style TargetType="Ellipse" x:Key="Bulut"><Setter Property="Fill" Value="White"/></Style>
+            </Canvas.Resources>
+            <!-- Gün batımı gökyüzü -->
+            <Rectangle Width="600" Height="600"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#0B1B3A" Offset="0"/><GradientStop Color="#23408F" Offset="0.32"/><GradientStop Color="#6A5AA8" Offset="0.56"/><GradientStop Color="#E9826B" Offset="0.8"/><GradientStop Color="#FFD08C" Offset="1"/>
+            </LinearGradientBrush></Rectangle.Fill></Rectangle>
+            <Canvas x:Name="Yildizlar"/>
+            <!-- Güneş -->
+            <Ellipse Canvas.Left="170" Canvas.Top="290" Width="520" Height="520"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#AAFFE3B0" Offset="0"/><GradientStop Color="#00FFD08C" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+            <Ellipse Canvas.Left="372" Canvas.Top="492" Width="116" Height="116" Fill="#FFF3D2"/>
+            <!-- Bulutlar -->
+            <Canvas x:Name="Bulut1" Opacity="0.34" Canvas.Left="30" Canvas.Top="335">
+                <Ellipse Style="{StaticResource Bulut}" Width="150" Height="34" Canvas.Top="26"/><Ellipse Style="{StaticResource Bulut}" Width="70" Height="52" Canvas.Left="28"/><Ellipse Style="{StaticResource Bulut}" Width="60" Height="42" Canvas.Left="74" Canvas.Top="10"/>
+            </Canvas>
+            <Canvas x:Name="Bulut2" Opacity="0.26" Canvas.Left="400" Canvas.Top="395">
+                <Ellipse Style="{StaticResource Bulut}" Width="190" Height="30" Canvas.Top="30"/><Ellipse Style="{StaticResource Bulut}" Width="80" Height="54" Canvas.Left="44"/><Ellipse Style="{StaticResource Bulut}" Width="64" Height="40" Canvas.Left="100" Canvas.Top="12"/>
+            </Canvas>
+            <!-- Uzak tepeler -->
+            <Path Fill="#7A5B8F" Opacity="0.75" Data="M0,560 C60,528 120,540 180,552 C250,520 330,528 390,550 C450,530 530,522 600,548 L600,602 L0,602 Z"/>
+            <Path Fill="#4A3F78" Data="M0,578 C80,556 150,572 230,574 C320,558 400,572 470,576 C520,566 570,564 600,572 L600,602 L0,602 Z"/>
+            <!-- Boğaz köprüsü -->
+            <Canvas>
+                <Path Stroke="#1B2450" StrokeThickness="2.4" Data="M300,560 Q340,520 372,476 Q460,590 548,476 Q575,520 600,545"/>
+                <Path Stroke="#1B2450" StrokeThickness="1" Opacity="0.8" Data="M390,498 V574 M410,517 V574 M430,528 V574 M450,533 V574 M470,533 V574 M490,528 V574 M510,517 V574 M530,498 V574 M352,502 V574 M332,529 V574 M314,547 V574 M566,505 V574 M584,528 V574"/>
+                <Path Fill="#1B2450" Data="M280,573 H600 V579 H280 Z M368,470 H376 V600 H368 Z M544,470 H552 V600 H544 Z"/>
+            </Canvas>
+            <!-- Şehir silüeti: Galata Kulesi, cami, evler -->
+            <Path Fill="#141C44" Data="M0,602 V548 H22 V536 H44 V552 H58 V528 H66 V478 L64,474 V466 L82,428 L100,466 V474 L98,478 V528 H108 V546 H124 V534 H142 V552
+                H154 V470 L157,448 L160,470 V552 H170 V540 C170,514 186,500 205,496 V486 H207 V496 C226,500 242,514 242,540 V552 H252 V470 L255,448 L258,470 V552
+                H270 V562 H286 V572 H300 V602 Z"/>
+            <Path Fill="#FFD38A" Opacity="0.9" Data="M76,486 h4 v7 h-4 Z M85,486 h4 v7 h-4 Z M10,560 h4 v5 h-4 Z M30,548 h4 v5 h-4 Z M30,562 h4 v5 h-4 Z M114,556 h4 v5 h-4 Z M131,544 h4 v5 h-4 Z M131,560 h4 v5 h-4 Z M186,560 h5 v8 h-5 Z M203,560 h5 v8 h-5 Z M220,560 h5 v8 h-5 Z M276,578 h4 v5 h-4 Z"/>
+            <!-- Deniz ve yansıma -->
+            <Rectangle Canvas.Top="600" Width="600" Height="180"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#B9626B" Offset="0"/><GradientStop Color="#3A3A7C" Offset="0.3"/><GradientStop Color="#0B1B3A" Offset="0.85"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+            <Canvas x:Name="Yansima">
+                <Ellipse Canvas.Left="368" Canvas.Top="603" Width="124" Height="5" Fill="#CCFFE3B0"/><Ellipse Canvas.Left="384" Canvas.Top="613" Width="96" Height="4" Fill="#AAFFD9A0"/><Ellipse Canvas.Left="374" Canvas.Top="624" Width="110" Height="4" Fill="#88FFD9A0"/><Ellipse Canvas.Left="396" Canvas.Top="636" Width="74" Height="4" Fill="#66FFD9A0"/><Ellipse Canvas.Left="386" Canvas.Top="650" Width="90" Height="4" Fill="#44FFD9A0"/>
+            </Canvas>
+            <!-- Uçak -->
+            <Canvas x:Name="Ucak" Canvas.Left="215" Canvas.Top="196">
+                <Canvas.RenderTransform><RotateTransform Angle="-13"/></Canvas.RenderTransform>
+                <Path Canvas.Left="-330" Canvas.Top="40" Data="M0,8 L340,0 V12 Z"><Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#00FFFFFF" Offset="0"/><GradientStop Color="#99FFFFFF" Offset="1"/></LinearGradientBrush></Path.Fill></Path>
+                <Path Fill="#B9C9EE" Data="M118,34 L92,6 L108,6 L160,34 Z"/>
+                <Path Fill="#2F6BFF" Data="M14,36 L0,-10 L22,-10 L58,33 Z"/>
+                <Path Data="M8,38 C22,32 44,31 66,31 L206,30 C238,30 258,40 264,48 C256,57 236,61 206,61 L70,61 C42,61 20,52 8,38 Z"><Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="White" Offset="0.45"/><GradientStop Color="#AEBFE6" Offset="1"/></LinearGradientBrush></Path.Fill></Path>
+                <Path Stroke="#23408F" StrokeThickness="5" StrokeDashArray="0.8 1.1" Data="M74,42 H216"/>
+                <Path Fill="#23408F" Data="M232,38 L246,40 C250,42 252,44 253,45 L234,45 Z"/>
+                <Path Fill="#8FA6DA" Data="M130,52 L72,100 L94,100 L176,54 Z"/>
+                <Path Fill="#6E86C2" Data="M112,72 h26 c6,0 6,12 0,12 h-26 c-4,0 -4,-12 0,-12 Z"/>
+                <Path Fill="#8FA6DA" Data="M24,42 L0,56 L14,57 L50,46 Z"/>
+            </Canvas>
+        </Canvas>
+    </Viewbox>
+</UserControl>

@@ -1,0 +1,59 @@
+<y:Sayfa x:Class="UcakRezervasyon.Arayuz.ProfilSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:y="clr-namespace:UcakRezervasyon.Arayuz">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24">
+            <!-- Kimlik kartı -->
+            <Border Background="{StaticResource Gokyuzu}" CornerRadius="16" Padding="28,24">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
+                    <Border Width="84" Height="84" CornerRadius="42" Background="White"><TextBlock x:Name="BasHarfler" FontSize="30" FontWeight="Bold" Foreground="{StaticResource Mavi}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                    <StackPanel Grid.Column="1" Margin="22,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="AdBaslik" FontSize="26" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:Name="KimlikMetni" FontSize="14" Foreground="#D6E0F7" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="UyelikTarihi" FontSize="13" Foreground="#D6E0F7" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="2" Background="#26FFFFFF" CornerRadius="12" Padding="18,14">
+                        <StackPanel>
+                            <DockPanel><TextBlock x:Name="PuanMetni" DockPanel.Dock="Right" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center"/><TextBlock x:Name="SeviyeMetni" Foreground="White" FontSize="19" FontWeight="Bold"/></DockPanel>
+                            <Grid Height="7" Margin="0,10,0,8"><Border Background="#40FFFFFF" CornerRadius="3.5"/><Border x:Name="SeviyeCubugu" Background="#FFC857" CornerRadius="3.5" HorizontalAlignment="Left"/></Grid>
+                            <TextBlock x:Name="SeviyeNotu" Foreground="#D6E0F7" FontSize="12" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+            <UniformGrid Rows="1" Margin="-6,14,-6,0"><Border Style="{StaticResource Kart}" Margin="6,0" Padding="18,14"><StackPanel><TextBlock Text="Tamamlanan uçuş" Style="{StaticResource Aciklama}"/><TextBlock x:Name="Tamamlanan" FontSize="21" FontWeight="Bold" Foreground="{StaticResource Lacivert}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/></StackPanel></Border><Border Style="{StaticResource Kart}" Margin="6,0" Padding="18,14"><StackPanel><TextBlock Text="Yaklaşan uçuş" Style="{StaticResource Aciklama}"/><TextBlock x:Name="Yaklasan" FontSize="21" FontWeight="Bold" Foreground="{StaticResource Lacivert}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/></StackPanel></Border><Border Style="{StaticResource Kart}" Margin="6,0" Padding="18,14"><StackPanel><TextBlock Text="Toplam mesafe" Style="{StaticResource Aciklama}"/><TextBlock x:Name="Mesafe" FontSize="21" FontWeight="Bold" Foreground="{StaticResource Lacivert}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/></StackPanel></Border><Border Style="{StaticResource Kart}" Margin="6,0" Padding="18,14"><StackPanel><TextBlock Text="Farklı varış noktası" Style="{StaticResource Aciklama}"/><TextBlock x:Name="SehirSayisi" FontSize="21" FontWeight="Bold" Foreground="{StaticResource Lacivert}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/></StackPanel></Border><Border Style="{StaticResource Kart}" Margin="6,0" Padding="18,14"><StackPanel><TextBlock Text="En çok uçulan" Style="{StaticResource Aciklama}"/><TextBlock x:Name="Favori" FontSize="21" FontWeight="Bold" Foreground="{StaticResource Lacivert}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/></StackPanel></Border></UniformGrid>
+            <!-- Doluluk -->
+            <Border x:Name="EksikKutusu" Style="{StaticResource Kart}" Margin="0,14,0,0" Padding="20,14">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="200"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <TextBlock x:Name="DolulukMetni" Style="{StaticResource AltBaslik}" VerticalAlignment="Center"/>
+                    <ProgressBar x:Name="DolulukCubugu" Grid.Column="1" Maximum="100" Height="6" Margin="16,0" Foreground="{StaticResource Mavi}"/>
+                    <TextBlock x:Name="EksikMetni" Grid.Column="2" Style="{StaticResource Aciklama}" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+            <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="1.35*"/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Kart}"><StackPanel>
+                    <TextBlock Text="Kişisel bilgiler" Style="{StaticResource AltBaslik}"/>
+                    <TextBlock Text="Bilet alırken tek tıkla yolcu formuna aktarılır." Style="{StaticResource Aciklama}"/>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Ad Soyad" Style="{StaticResource Etiket}"/><TextBox x:Name="AdSoyad" MaxLength="100" AutomationProperties.Name="Ad Soyad"/></StackPanel><StackPanel Grid.Column="2"><TextBlock Text="E-posta" Style="{StaticResource Etiket}"/><TextBox x:Name="Eposta" IsReadOnly="True" Background="{StaticResource Zemin}" AutomationProperties.Name="E-posta"/></StackPanel></Grid>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Doğum tarihi" Style="{StaticResource Etiket}"/><DatePicker x:Name="Dogum" SelectedDateChanged="Dogum_Changed" AutomationProperties.Name="Doğum tarihi"/></StackPanel><StackPanel Grid.Column="2"><TextBlock Text="Yaş" Style="{StaticResource Etiket}"/><TextBox x:Name="Yas" IsReadOnly="True" Focusable="False" Background="{StaticResource Zemin}" AutomationProperties.Name="Yaş"/></StackPanel></Grid>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Cinsiyet" Style="{StaticResource Etiket}"/><ComboBox x:Name="Cinsiyet"  AutomationProperties.Name="Cinsiyet"/></StackPanel><StackPanel Grid.Column="2"><TextBlock Text="T.C. kimlik numarası" Style="{StaticResource Etiket}"/><TextBox x:Name="Tc" MaxLength="11" AutomationProperties.Name="T.C. kimlik numarası"/></StackPanel></Grid>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Telefon" Style="{StaticResource Etiket}"/><TextBox x:Name="Telefon" MaxLength="20" AutomationProperties.Name="Telefon"/></StackPanel><StackPanel Grid.Column="2"><TextBlock Text="Yaşadığın şehir" Style="{StaticResource Etiket}"/><TextBox x:Name="Sehir" MaxLength="60" AutomationProperties.Name="Yaşadığın şehir"/></StackPanel></Grid>
+                    <TextBlock Text="Seyahat ve acil durum" Style="{StaticResource AltBaslik}" Margin="0,24,0,0"/>
+                    <StackPanel><TextBlock Text="Koltuk tercihi" Style="{StaticResource Etiket}"/><ComboBox x:Name="Koltuk"  AutomationProperties.Name="Koltuk tercihi"/></StackPanel>
+                    <TextBlock Text="Tek kişilik alımlarda uygun koltuk senin için seçili gelir." Style="{StaticResource Aciklama}" FontSize="12" Margin="0,4,0,0"/>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Acil durumda aranacak kişi" Style="{StaticResource Etiket}"/><TextBox x:Name="AcilKisi" MaxLength="100" AutomationProperties.Name="Acil durumda aranacak kişi"/></StackPanel><StackPanel Grid.Column="2"><TextBlock Text="Acil durum telefonu" Style="{StaticResource Etiket}"/><TextBox x:Name="AcilTelefon" MaxLength="20" AutomationProperties.Name="Acil durum telefonu"/></StackPanel></Grid>
+                    <Button Content="Bilgileri kaydet" Style="{StaticResource AnaDugme}" HorizontalAlignment="Left" Margin="0,20,0,0" Click="Kaydet_Click"/>
+                </StackPanel></Border>
+                <Border Grid.Column="2" Style="{StaticResource Kart}" VerticalAlignment="Top"><StackPanel>
+                    <TextBlock Text="Şifre değiştir" Style="{StaticResource AltBaslik}"/>
+                    <TextBlock Text="En az 8 karakter, harf ve rakam." Style="{StaticResource Aciklama}"/>
+                    <StackPanel><TextBlock Text="Mevcut şifre" Style="{StaticResource Etiket}"/><PasswordBox x:Name="Eski"  AutomationProperties.Name="Mevcut şifre"/></StackPanel>
+                    <StackPanel><TextBlock Text="Yeni şifre" Style="{StaticResource Etiket}"/><PasswordBox x:Name="Yeni" PasswordChanged="Yeni_Changed" AutomationProperties.Name="Yeni şifre"/></StackPanel>
+                    <ProgressBar x:Name="GucCubugu" Visibility="Collapsed" Maximum="4" Height="5" Margin="0,8,0,0"/><TextBlock x:Name="GucMetni" Style="{StaticResource Aciklama}" FontSize="12" Margin="0,4,0,0"/>
+                    <StackPanel><TextBlock Text="Yeni şifre (tekrar)" Style="{StaticResource Etiket}"/><PasswordBox x:Name="Tekrar"  AutomationProperties.Name="Yeni şifre (tekrar)"/></StackPanel>
+                    <Button Content="Şifreyi değiştir" Style="{StaticResource AnaDugme}" HorizontalAlignment="Left" Margin="0,18,0,0" Click="Sifre_Click"/>
+                </StackPanel></Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</y:Sayfa>

@@ -1,0 +1,136 @@
+<y:Sayfa x:Class="UcakRezervasyon.Arayuz.SatinAlSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:y="clr-namespace:UcakRezervasyon.Arayuz">
+    <Grid Margin="32,24,32,0">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="320"/></Grid.ColumnDefinitions>
+        <DockPanel Grid.ColumnSpan="2" Margin="0,0,0,18">
+            <StackPanel x:Name="Adimlar" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"/>
+            <TextBlock x:Name="Baslik" Style="{StaticResource SayfaBasligi}"/>
+        </DockPanel>
+        <Border Grid.Row="1" Style="{StaticResource Kart}" Margin="0,0,18,24">
+            <Grid>
+                <DockPanel x:Name="KoltukAdimi">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,12">
+                        <Border Width="18" Height="18" CornerRadius="4" Background="White" BorderBrush="#8FA8DC" BorderThickness="1.5"/><TextBlock Text="Boş" Margin="7,0,18,0" VerticalAlignment="Center"/>
+                        <Border Width="18" Height="18" CornerRadius="4" Background="{StaticResource Mavi}"/><TextBlock Text="Seçimin" Margin="7,0,18,0" VerticalAlignment="Center"/>
+                        <Border Width="18" Height="18" CornerRadius="4" Background="#D3DAE8"/><TextBlock Text="Dolu veya farklı sınıf" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ScrollViewer x:Name="KoltukKaydirma" VerticalScrollBarVisibility="Auto">
+                        <Border HorizontalAlignment="Center" Background="{StaticResource Zemin}" CornerRadius="150,150,40,40" Padding="34,70,34,30" BorderBrush="{StaticResource Kenar}" BorderThickness="2">
+                            <StackPanel x:Name="KoltukPlani"/>
+                        </Border>
+                    </ScrollViewer>
+                </DockPanel>
+                <ScrollViewer x:Name="YolcuAdimi" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <ItemsControl x:Name="YolcuFormlari" Focusable="False">
+                        <ItemsControl.ItemTemplate><DataTemplate>
+                            <Border BorderBrush="{StaticResource Kenar}" BorderThickness="0,0,0,1" Padding="0,0,12,18" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <DockPanel><Button DockPanel.Dock="Right" Content="Bilgilerimi kullan" Style="{StaticResource BaglantiDugme}" Padding="6,2" Visibility="{Binding BenimIcin}" Click="Bilgilerim_Click"/><TextBlock Text="{Binding Baslik}" Style="{StaticResource AltBaslik}"/></DockPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                        <StackPanel><TextBlock Text="Ad" Style="{StaticResource Etiket}"/><TextBox Text="{Binding Ad}" MaxLength="50" AutomationProperties.Name="Ad"/></StackPanel>
+                                        <StackPanel Grid.Column="2"><TextBlock Text="Soyad" Style="{StaticResource Etiket}"/><TextBox Text="{Binding Soyad}" MaxLength="50" AutomationProperties.Name="Soyad"/></StackPanel>
+                                        <StackPanel Grid.Row="1"><TextBlock Text="T.C. kimlik numarası" Style="{StaticResource Etiket}"/><TextBox Text="{Binding Tc}" MaxLength="11" AutomationProperties.Name="T.C. kimlik numarası"/></StackPanel>
+                                        <Grid Grid.Row="1" Grid.Column="2">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="10"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                            <StackPanel><TextBlock Text="Doğum tarihi" Style="{StaticResource Etiket}"/><DatePicker SelectedDate="{Binding Dogum}" AutomationProperties.Name="Doğum tarihi"/></StackPanel>
+                                            <StackPanel Grid.Column="2"><TextBlock Text="Cinsiyet" Style="{StaticResource Etiket}"/><ComboBox ItemsSource="{Binding Cinsiyetler}" SelectedItem="{Binding Cinsiyet}" AutomationProperties.Name="Cinsiyet"/></StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <ScrollViewer x:Name="EkAdimi" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBlock Text="İstersen bagaj ve yemek ekle. Eklemeden de devam edebilirsin." Style="{StaticResource Aciklama}" Margin="0,0,0,6"/>
+                        <ItemsControl x:Name="EkFormlari" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding YonBasligi}" Style="{StaticResource AltBaslik}" Margin="0,14,0,0" Visibility="{Binding BaslikGorunur}"/>
+                                <Border BorderBrush="{StaticResource Kenar}" BorderThickness="0,0,0,1" Padding="0,8,0,14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="0.8*"/><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,14,12,0"><TextBlock Text="{Binding Yolcu}" FontWeight="SemiBold" Foreground="{StaticResource Lacivert}" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding KoltukMetni}" Style="{StaticResource Aciklama}" FontSize="12"/></StackPanel>
+                                        <StackPanel Grid.Column="1"><TextBlock Text="Bagaj" Style="{StaticResource Etiket}"/><ComboBox ItemsSource="{Binding Bagajlar}" SelectedItem="{Binding Bagaj}" AutomationProperties.Name="Bagaj"/></StackPanel>
+                                        <StackPanel Grid.Column="3"><TextBlock Text="Yemek" Style="{StaticResource Etiket}"/><ComboBox ItemsSource="{Binding Yemekler}" SelectedItem="{Binding Yemek}" AutomationProperties.Name="Yemek"/></StackPanel>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+                <ScrollViewer x:Name="OdemeAdimi" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <Grid Margin="0,0,10,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Border CornerRadius="16" Background="{StaticResource Gokyuzu}" Padding="22" Height="184">
+                                <Grid>
+                                    <TextBlock Text="GÖKYÜZÜ" Foreground="White" FontWeight="Bold" FontSize="16"/>
+                                    <Border Width="42" Height="30" CornerRadius="6" Background="#E9C46A" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,-22,0,0"/>
+                                    <TextBlock x:Name="KartOnizleme" Text="•••• •••• •••• ••••" Foreground="White" FontSize="20" FontFamily="Consolas" VerticalAlignment="Center" Margin="0,52,0,0"/>
+                                    <TextBlock x:Name="KartAdOnizleme" Text="KART SAHİBİ" Foreground="#D6E0F7" VerticalAlignment="Bottom"/>
+                                    <TextBlock x:Name="KartTarihOnizleme" Text="AA/YY" Foreground="#D6E0F7" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="Kart üzerindeki isim" Style="{StaticResource Etiket}"/><TextBox x:Name="KartAd" MaxLength="60" TextChanged="Kart_Changed" AutomationProperties.Name="Kart üzerindeki isim"/>
+                            <TextBlock Text="Kart numarası" Style="{StaticResource Etiket}"/><TextBox x:Name="KartNo" MaxLength="19" TextChanged="Kart_Changed" AutomationProperties.Name="Kart numarası"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <StackPanel><TextBlock Text="Son kullanma (AA/YY)" Style="{StaticResource Etiket}"/><TextBox x:Name="KartTarih" MaxLength="5" TextChanged="Kart_Changed" AutomationProperties.Name="Son kullanma tarihi"/></StackPanel>
+                                <StackPanel Grid.Column="2"><TextBlock Text="CVV" Style="{StaticResource Etiket}"/><PasswordBox x:Name="KartCvv" MaxLength="3" PasswordChanged="Cvv_Changed" AutomationProperties.Name="CVV"/></StackPanel>
+                            </Grid>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <Border Background="{StaticResource MaviAcik}" CornerRadius="12" Padding="16,14">
+                                <StackPanel>
+                                    <TextBlock Text="Deneme kartı" Style="{StaticResource AltBaslik}"/>
+                                    <TextBlock Text="Ödeme simülasyondur, gerçek tahsilat yapılmaz. Gerçek kart bilgisi girme." Style="{StaticResource Aciklama}" Margin="0,2,0,10"/>
+                                    <Button x:Name="DenemeKarti" Style="{StaticResource IkinciDugme}" HorizontalContentAlignment="Left" Padding="14,10" Click="DenemeKarti_Click" AutomationProperties.Name="Deneme kartını kullan">
+                                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8C7;" Style="{StaticResource Ikon}" FontSize="20" Foreground="{StaticResource Mavi}" Margin="0,0,12,0"/><StackPanel><TextBlock Text="4242 4242 4242 4242"/><TextBlock Text="Bilgileri doldurmak için tıkla" Style="{StaticResource Aciklama}" FontWeight="Normal" FontSize="12"/></StackPanel></StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+                            <Border x:Name="PuanPaneli" BorderBrush="{StaticResource Kenar}" BorderThickness="1.5" CornerRadius="12" Padding="16,12" Margin="0,14,0,0">
+                                <StackPanel>
+                                    <DockPanel><Button x:Name="PuanDugmesi" DockPanel.Dock="Right" Content="Hepsini kullan" Style="{StaticResource BaglantiDugme}" Padding="6,2" Click="PuanHepsi_Click"/><TextBlock Text="Puanla öde" Style="{StaticResource AltBaslik}"/></DockPanel>
+                                    <TextBlock x:Name="PuanBilgi" Style="{StaticResource Aciklama}" Margin="0,2,0,6"/>
+                                    <Slider x:Name="Puan" TickFrequency="10" SmallChange="10" LargeChange="100" IsSnapToTickEnabled="True" ValueChanged="Puan_Changed" AutomationProperties.Name="Kullanılacak puan"/>
+                                    <TextBlock x:Name="PuanSecim" Foreground="{StaticResource Yesil}" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="Taksit seçenekleri" Style="{StaticResource AltBaslik}" Margin="0,18,0,2"/>
+                            <TextBlock x:Name="TaksitIpucu" Text="Kart bilgilerini tamamlayınca taksitler açılır." Style="{StaticResource Aciklama}"/>
+                            <ItemsControl x:Name="Taksitler" Margin="0,8,0,0" Visibility="Collapsed" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+                                <RadioButton GroupName="taksit" Style="{StaticResource TaksitSecimi}" Checked="Taksit_Checked" AutomationProperties.Name="{Binding Baslik}"/>
+                            </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+        <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,0,12"><Border Style="{StaticResource Kart}" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="Özet" Style="{StaticResource AltBaslik}"/>
+                <ItemsControl x:Name="OzetYonler" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+                    <StackPanel Margin="0,10,0,4">
+                        <TextBlock Text="{Binding Etiket}" Style="{StaticResource Aciklama}" FontSize="12" Visibility="{Binding EtiketGorunur}"/>
+                        <TextBlock Text="{Binding Ucus.Rota}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Lacivert}"/>
+                        <TextBlock Text="{Binding Zaman}" Style="{StaticResource Aciklama}"/>
+                        <TextBlock Text="{Binding Ucak}" Style="{StaticResource Aciklama}"/>
+                        <TextBlock x:Name="OzetKoltuk" Text="{Binding KoltukMetni}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Mavi}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                <Separator Margin="0,10"/>
+                <ItemsControl x:Name="OzetKalemler" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+                    <DockPanel Margin="0,2"><TextBlock DockPanel.Dock="Right" Text="{Binding Deger}" FontWeight="SemiBold" Foreground="{StaticResource Lacivert}"/><TextBlock Text="{Binding Ad}" Style="{StaticResource Aciklama}" TextTrimming="CharacterEllipsis"/></DockPanel>
+                </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                <DockPanel Margin="0,8,0,0"><TextBlock x:Name="OzetTutar" DockPanel.Dock="Right" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Lacivert}"/><TextBlock Text="Toplam" Style="{StaticResource Aciklama}" VerticalAlignment="Center"/></DockPanel>
+                <TextBlock x:Name="OzetTaksit" Style="{StaticResource Aciklama}" HorizontalAlignment="Right" TextAlignment="Right" FontSize="12"/>
+                <Button x:Name="IleriDugmesi" Style="{StaticResource AnaDugme}" Margin="0,20,0,0" Click="Ileri_Click" IsDefault="True"/>
+                <Button x:Name="GeriDugmesi" Content="Geri" Style="{StaticResource IkinciDugme}" Margin="0,8,0,0" Click="Geri_Click"/>
+            </StackPanel>
+        </Border></ScrollViewer>
+    </Grid>
+</y:Sayfa>

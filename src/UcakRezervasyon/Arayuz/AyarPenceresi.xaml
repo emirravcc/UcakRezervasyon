@@ -1,0 +1,17 @@
+<Window x:Class="UcakRezervasyon.Arayuz.AyarPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Veritabanı ayarları" Width="460" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" Background="White">
+    <Grid Background="White"><StackPanel Margin="26">
+        <TextBlock Text="Veritabanı ayarları" Style="{StaticResource AltBaslik}"/>
+        <TextBlock Text="Sunucuyu boş bırakırsan uygulama bilgisayardaki SQL Server'ı kendisi bulur." Style="{StaticResource Aciklama}" Margin="0,4,0,4"/>
+        <TextBlock Text="SQL Server adı" Style="{StaticResource Etiket}"/>
+        <TextBox x:Name="Sunucu" AutomationProperties.Name="SQL Server adı"/>
+        <TextBlock Text="Örnek: .\SQLEXPRESS  veya  (localdb)\MSSQLLocalDB" Style="{StaticResource Aciklama}" Margin="0,4,0,0"/>
+        <TextBlock Text="Veritabanı adı" Style="{StaticResource Etiket}"/>
+        <TextBox x:Name="Veritabani" AutomationProperties.Name="Veritabanı adı"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Vazgeç" Style="{StaticResource IkinciDugme}" IsCancel="True"/>
+            <Button Content="Kaydet ve bağlan" Style="{StaticResource AnaDugme}" Margin="8,0,0,0" IsDefault="True" Click="Kaydet_Click"/>
+        </StackPanel>
+    </StackPanel></Grid>
+</Window>

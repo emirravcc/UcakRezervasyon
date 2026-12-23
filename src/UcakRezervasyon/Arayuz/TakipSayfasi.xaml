@@ -1,0 +1,54 @@
+<y:Sayfa x:Class="UcakRezervasyon.Arayuz.TakipSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:y="clr-namespace:UcakRezervasyon.Arayuz">
+    <Grid Margin="32,24">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition Width="330"/></Grid.ColumnDefinitions>
+        <DockPanel Grid.ColumnSpan="3" Margin="0,0,0,16">
+            <TextBlock x:Name="SaatMetni" DockPanel.Dock="Right" FontSize="26" FontWeight="Bold" Foreground="{StaticResource Mavi}" VerticalAlignment="Center"/>
+            <StackPanel><TextBlock Text="Canlı uçuş takibi" Style="{StaticResource SayfaBasligi}"/><TextBlock x:Name="AltMetin" Style="{StaticResource Aciklama}"/></StackPanel>
+        </DockPanel>
+        <Border x:Name="HaritaCercevesi" Grid.Row="1" Background="#0E2148" CornerRadius="14" SizeChanged="Harita_SizeChanged">
+            <Grid>
+                <Canvas x:Name="Harita"><Canvas x:Name="Ulkeler"/><Canvas x:Name="Rotalar"/><Canvas x:Name="Meydanlar"/><Canvas x:Name="Ucaklar"/></Canvas>
+                <Border x:Name="Detay" Background="#F2FFFFFF" CornerRadius="12" Padding="18,14" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="16" Width="430" Visibility="Collapsed">
+                    <StackPanel>
+                        <DockPanel><Border DockPanel.Dock="Right" Style="{StaticResource Rozet}"><TextBlock x:Name="DetayDurum" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Lacivert}"/></Border><TextBlock x:Name="DetayBaslik" Style="{StaticResource AltBaslik}"/></DockPanel>
+                        <TextBlock x:Name="DetayRota" Style="{StaticResource Aciklama}" Margin="0,2,0,10"/>
+                        <ProgressBar x:Name="DetayCubuk" Maximum="1" Height="5" Foreground="{StaticResource Mavi}"/>
+                        <UniformGrid Columns="3" Margin="0,8,0,0">
+                            <StackPanel><TextBlock Text="Kalan süre" Style="{StaticResource Etiket}" Margin="0,0,0,2"/><TextBlock x:Name="DetaySure" FontWeight="SemiBold"/></StackPanel>
+                            <StackPanel><TextBlock Text="Kalan mesafe" Style="{StaticResource Etiket}" Margin="0,0,0,2"/><TextBlock x:Name="DetayMesafe" FontWeight="SemiBold"/></StackPanel>
+                            <StackPanel><TextBlock Text="Ortalama hız" Style="{StaticResource Etiket}" Margin="0,0,0,2"/><TextBlock x:Name="DetayHiz" FontWeight="SemiBold"/></StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Kart}" Padding="14">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Bottom" Text="Konumlar uçuş tarifesine göre hesaplanır." Style="{StaticResource Aciklama}" FontSize="12" Margin="4,8,0,0"/>
+                <ListBox x:Name="Liste" BorderThickness="0" Background="Transparent" SelectionChanged="Liste_Changed" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                    <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+                        <Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,1,8,1"/>
+                        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+                            <Border x:Name="b" CornerRadius="9" Padding="10,4" Background="Transparent"><ContentPresenter/></Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Zemin}"/></Trigger>
+                                <Trigger Property="IsSelected" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource MaviAcik}"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate></Setter.Value></Setter>
+                    </Style></ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate><DataTemplate>
+                        <StackPanel Margin="2,6">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Durum}" FontWeight="SemiBold" FontSize="12" Foreground="{Binding Renk}" VerticalAlignment="Center"/>
+                                <TextBlock FontWeight="SemiBold" Foreground="{StaticResource Lacivert}"><Run Text="{Binding Ucus.UcusNo, Mode=OneWay}"/><Run Text="   "/><Run Text="{Binding Ucus.Rota, Mode=OneWay}"/></TextBlock>
+                            </DockPanel>
+                            <TextBlock Text="{Binding Saatler}" Style="{StaticResource Aciklama}" FontSize="12" Margin="0,2,0,5"/>
+                            <ProgressBar Maximum="1" Value="{Binding Ilerleme, Mode=OneWay}" Height="4" Foreground="{StaticResource Mavi}"/>
+                        </StackPanel>
+                    </DataTemplate></ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+    </Grid>
+</y:Sayfa>
